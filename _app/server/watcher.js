@@ -27,7 +27,14 @@ export const initWatcher = (io) => {
       join(vaultPath, '_app'),             // Ignore application folder
       join(vaultPath, 'node_modules'),     // Ignore node_modules if any
       '**/_app/**',
-      '**/assets/**'                       // Ignore asset folder from notes indexing
+      '**/assets/**',                      // Ignore asset folder from notes indexing
+      '**/package.json',
+      '**/package-lock.json',
+      '**/start-app.js',
+      '**/start.bat',
+      '**/test_media_features.js',
+      '**/*.sqlite',
+      '**/*.sqlite-journal'
     ],
     persistent: true,
     ignoreInitial: false,

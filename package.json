@@ -1,7 +1,8 @@
 {
-  "name": "obsidian-vault-root",
+  "name": "bizikian-vault-root",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "postinstall": "npm run install:all",
     "install:all": "npm --prefix _app run install:all",

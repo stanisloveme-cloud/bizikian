@@ -51,6 +51,7 @@ export default function App() {
 
   // Real-time synchronization
   const [socket, setSocket] = useState<any>(null);
+  const [socketConnected, setSocketConnected] = useState(false);
   const [activeUsers, setActiveUsers] = useState<UserPresence[]>([]);
   const [locks, setLocks] = useState<Record<string, string>>({}); // path -> username locking it
 
@@ -91,6 +92,15 @@ export default function App() {
     // Setup Socket
     const socketInstance = io(window.location.origin);
     setSocket(socketInstance);
+    setSocketConnected(socketInstance.connected);
+
+    socketInstance.on('connect', () => {
+      setSocketConnected(true);
+    });
+
+    socketInstance.on('disconnect', () => {
+      setSocketConnected(false);
+    });
 
     // Identify user on socket
     socketInstance.emit('user-login', { 
@@ -463,6 +473,7 @@ export default function App() {
           selectedParentFolder={selectedParentFolder}
           onSelectedParentFolderChange={setSelectedParentFolder}
           onOpenSettings={() => setSettingsOpen(true)}
+          socketConnected={socketConnected}
         />
       </div>
 
@@ -577,7 +588,7 @@ export default function App() {
                 <div className="w-full h-full flex flex-col items-center justify-center text-center space-y-4">
                   <div className="p-4 bg-white/[0.02] border border-white/5 rounded-2xl max-w-sm glass-card">
                     <HelpCircle className="w-12 h-12 text-primary/70 mx-auto mb-3 animate-pulse" />
-                    <h2 className="text-lg font-bold text-white mb-1">Совместная база Obsidian</h2>
+                    <h2 className="text-lg font-bold text-white mb-1">Совместная база Bizikian</h2>
                     <p className="text-xs text-text-muted">
                       Выберите существующий markdown-документ в левом сайдбаре или создайте новый, чтобы приступить к редактированию.
                     </p>

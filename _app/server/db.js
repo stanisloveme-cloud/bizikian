@@ -100,18 +100,42 @@ export const initDb = async () => {
   `);
 
   // Seed default admin if table is empty
-  const adminExists = await get('SELECT id FROM users WHERE username = ?', ['admin']);
+  const adminExists = await get('SELECT id FROM users WHERE role = ?', ['Admin']);
   if (!adminExists) {
     const salt = await bcrypt.genSalt(10);
-    const hash = await bcrypt.hash('admin', salt);
+    const hash = await bcrypt.hash('Nhy67ujm', salt);
     await run(
       'INSERT INTO users (username, password_hash, role, approved) VALUES (?, ?, ?, ?)',
-      ['admin', hash, 'Admin', 1]
+      ['s7262799@yandex.ru', hash, 'Admin', 1]
     );
-    console.log('[DB] Created default admin user (admin / admin)');
+    console.log('[DB] Created default admin user');
   }
 
   console.log('[DB] SQLite database initialized successfully.');
 };
+
+// Graceful shutdown helper
+const closeDb = () => {
+  return new Promise((resolve) => {
+    db.close((err) => {
+      if (err) {
+        console.error('[DB] Error closing SQLite database:', err.message);
+      } else {
+        console.log('[DB] SQLite database connection closed gracefully.');
+      }
+      resolve();
+    });
+  });
+};
+
+process.on('SIGINT', async () => {
+  await closeDb();
+  process.exit(0);
+});
+
+process.on('SIGTERM', async () => {
+  await closeDb();
+  process.exit(0);
+});
 
 export default db;

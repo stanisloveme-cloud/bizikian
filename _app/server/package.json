@@ -1,7 +1,7 @@
 {
-  "name": "obsidian-web-server",
+  "name": "bizikian-web-server",
   "version": "1.0.0",
-  "description": "Collaborative web-based Obsidian vault server",
+  "description": "Collaborative web-based Bizikian vault server",
   "main": "server.js",
   "type": "module",
   "scripts": {

@@ -31,6 +31,7 @@ interface SidebarProps {
   selectedParentFolder: string;
   onSelectedParentFolderChange: (folder: string) => void;
   onOpenSettings?: () => void;
+  socketConnected?: boolean;
 }
 
 export const Sidebar: React.FC<SidebarProps> = ({
@@ -46,7 +47,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onExport,
   selectedParentFolder,
   onSelectedParentFolderChange,
-  onOpenSettings
+  onOpenSettings,
+  socketConnected = false
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedFolders, setExpandedFolders] = useState<Record<string, boolean>>({});
@@ -328,8 +330,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* User Info Header */}
       <div className="p-4 border-b border-white/5 bg-black/10 flex items-center justify-between">
         <div className="flex items-center space-x-2.5 min-w-0">
-          <div className="w-8 h-8 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold uppercase shrink-0">
-            {currentUser.username[0]}
+          <div className="relative shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold uppercase">
+              {currentUser.username[0]}
+            </div>
+            <span className={`absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full border border-background-panel ${
+              socketConnected ? 'bg-green-500 shadow-[0_0_6px_#22c55e]' : 'bg-red-500'
+            }`} title={socketConnected ? "Подключено" : "Отключено"} />
           </div>
           <div className="min-w-0">
             <h3 className="text-xs font-bold text-white truncate">{currentUser.username}</h3>

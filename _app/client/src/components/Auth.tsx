@@ -61,7 +61,7 @@ export const Auth: React.FC<AuthProps> = ({ onLoginSuccess }) => {
         </div>
 
         <h1 className="text-3xl font-extrabold tracking-tight text-white mb-2 bg-gradient-to-r from-white via-primary to-primary-hover bg-clip-text text-transparent">
-          Obsidian Collab
+          Bizikian
         </h1>
         <p className="text-text-muted text-sm mb-6">
           {isRegister ? 'Создайте учетную запись для работы в команде' : 'Вход в совместную базу знаний'}
